@@ -1,0 +1,522 @@
+@font-face {
+    font-family: 'ProtestRiot';
+    src: url('../fonts/ProtestRiot-Regular.ttf') format('truetype');
+}
+
+:root {
+    --primary-brown: #8B6F47;
+    --dark-brown: #5C4A35;
+    --light-tan: #D4C5B9;
+    --cream: #E8DFD5;
+    --accent-teal: #2B8A99;
+    --accent-orange: #E67E22;
+    --text-dark: #2C2416;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'ProtestRiot', Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: var(--text-dark);
+}
+
+/* NAVIGATION */
+.admin-navbar {
+    background: linear-gradient(135deg, var(--primary-brown), var(--dark-brown));
+    color: var(--white);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.admin-nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-navbar h1 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.logout-btn {
+    background: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.logout-btn:hover {
+    background: #d35400;
+}
+
+/* ADMIN CONTAINER */
+.admin-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 2rem auto;
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+    width: 250px;
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.admin-menu {
+    list-style: none;
+}
+
+.admin-menu-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    border-left: 4px solid transparent;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.admin-menu-link:hover {
+    background: var(--cream);
+    border-left-color: var(--accent-orange);
+}
+
+.admin-menu-link.active {
+    background: var(--cream);
+    border-left-color: var(--primary-brown);
+    color: var(--dark-brown);
+}
+
+/* CONTENT */
+.admin-content {
+    flex: 1;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-tab {
+    display: none;
+}
+
+.admin-tab.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.admin-tab h2 {
+    font-size: 2rem;
+    color: var(--dark-brown);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.tab-description {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* INVENTORY GRID */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.inventory-item {
+    background: var(--cream);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--light-tan);
+}
+
+.inventory-item-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--dark-brown);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.inventory-info {
+    margin-bottom: 1rem;
+}
+
+.inventory-info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.inventory-info-label {
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.inventory-info-value {
+    color: #666;
+}
+
+.quantity-input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.quantity-input-group input {
+    flex: 1;
+    padding: 0.6rem;
+    border: 1px solid var(--light-tan);
+    border-radius: 5px;
+    font-family: 'ProtestRiot', Arial, sans-serif;
+}
+
+.quantity-input-group button {
+    padding: 0.6rem 1rem;
+    background: var(--primary-brown);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.quantity-input-group button:hover {
+    background: var(--dark-brown);
+}
+
+/* ORDERS LIST */
+.orders-list,
+.messages-list,
+.products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.order-item,
+.message-item,
+.product-item {
+    background: var(--cream);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-orange);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.order-id {
+    font-weight: bold;
+    color: var(--dark-brown);
+    text-transform: uppercase;
+}
+
+.order-status {
+    padding: 0.4rem 0.8rem;
+    background: #27ae60;
+    color: white;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.order-details {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.order-details p {
+    margin-bottom: 0.5rem;
+}
+
+.order-items {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 5px;
+    margin-top: 1rem;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.message-item {
+    border-left-color: var(--accent-teal);
+}
+
+.message-header {
+    margin-bottom: 1rem;
+}
+
+.message-from {
+    font-weight: bold;
+    color: var(--dark-brown);
+}
+
+.message-subject {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.message-body {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+    line-height: 1.6;
+}
+
+.message-time {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* PRODUCTS LIST */
+.add-product-btn {
+    margin-bottom: 1.5rem;
+    background: var(--accent-teal);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.add-product-btn:hover {
+    background: #1f6270;
+}
+
+.product-item {
+    border-left-color: var(--primary-brown);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-name {
+    font-weight: bold;
+    color: var(--dark-brown);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.product-meta {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.product-meta span {
+    margin-right: 1.5rem;
+}
+
+.product-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.product-actions button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.edit-btn {
+    background: var(--primary-brown);
+    color: white;
+}
+
+.edit-btn:hover {
+    background: var(--dark-brown);
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 300;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.modal-content h2 {
+    margin-bottom: 1.5rem;
+    color: var(--dark-brown);
+    text-transform: uppercase;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--light-tan);
+    border-radius: 5px;
+    font-family: 'ProtestRiot', Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--cream);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+    background: var(--white);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--accent-teal);
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background: #1f6270;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        position: static;
+    }
+
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .product-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .product-actions {
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    .product-actions button {
+        flex: 1;
+    }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - PW Aesthetics</title>
+    <link rel="stylesheet" href="../css/admin-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="admin-navbar">
+        <div class="admin-nav-container">
+            <h1>PW Aesthetics - Admin Panel</h1>
+            <button class="logout-btn" onclick="logoutAdmin()">LOGOUT</button>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="admin-menu">
+                <li><a href="#" onclick="switchTab('inventory')" class="admin-menu-link active">Inventory Management</a></li>
+                <li><a href="#" onclick="switchTab('orders')" class="admin-menu-link">Orders</a></li>
+                <li><a href="#" onclick="switchTab('messages')" class="admin-menu-link">Contact Messages</a></li>
+                <li><a href="#" onclick="switchTab('products')" class="admin-menu-link">Products</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Inventory Tab -->
+            <div id="inventory" class="admin-tab active">
+                <h2>Inventory Management</h2>
+                <p class="tab-description">Manage product quantities and stock levels</p>
+                
+                <div class="inventory-grid" id="inventoryGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="admin-tab">
+                <h2>Orders</h2>
+                <p class="tab-description">View all customer orders</p>
+                
+                <div class="orders-list" id="ordersList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messages" class="admin-tab">
+                <h2>Contact Messages</h2>
+                <p class="tab-description">View messages from customers</p>
+                
+                <div class="messages-list" id="messagesList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products" class="admin-tab">
+                <h2>Products</h2>
+                <p class="tab-description">View and manage products</p>
+                
+                <button class="add-product-btn" onclick="showAddProductForm()">+ ADD NEW PRODUCT</button>
+                
+                <div class="products-list" id="productsList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAddProductModal()">×</button>
+            <h2>Add New Product</h2>
+            
+            <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Description *</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price *</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productQuantity">Initial Quantity *</label>
+                        <input type="number" id="productQuantity" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="productCustomizable">
+                        Customizable Product
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">ADD PRODUCT</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>
